@@ -209,12 +209,18 @@ Quadrado, cantos retos (`radius-none`).
 
 - **Frente:** fundo creme, `logo-sem-descritor-creme` a cerca de 88% da largura, centrado, sem mais nada. Com espaço e cursos, troque por `logo-creme`.
 - **Verso:** fundo verde-floresta, `flor-verde` no canto superior esquerdo e bloco de texto alinhado à direita, embaixo.
-  - Nome: Fraunces 300, caixa-alta, espaçamento 0.08em, champanhe.
-  - Cargo: Hanken Grotesk 400, creme.
-  - Telefone e cidade: Hanken Grotesk 400, champanhe. Instagram: creme.
+  - Nome: Fraunces 400 a 11pt, caixa-alta, espaçamento 0.08em, champanhe, com tamanho óptico automático (`font-optical-sizing: auto`). Aqui vale a exceção ao peso 300: em letra pequena, impressa clara sobre fundo escuro, o 300 com `opsz` alto tem traços finos demais e some no papel e no hot stamping.
+  - Cargo: Hanken Grotesk 400 a 7,2pt, creme.
+  - Telefone, Instagram e cidade: Hanken Grotesk 500 a 7,2pt, creme (9,4:1). O dourado fica só no nome e no "•": em texto pequeno, o champanhe parece pálido sobre o verde, mesmo passando na conta de contraste.
 - Acabamento sugerido: papel texturizado e hot stamping dourado no logo e no nome.
-- No máximo cinco linhas no verso.
-- Exemplo: Marcela Labrea · Fundadora · +595 982 192 737 · @lumar.py · Asunción • Paraguay. O cargo e o perfil de Instagram são provisórios: confirme antes de imprimir.
+- No máximo cinco linhas no verso, sempre em espanhol.
+- Cartão atual: Marcela Labrea · Manicura y diseñadora de cejas · WhatsApp +595 982 192 737 · @marcela.labrea.py · Asunción • Paraguay.
+- Arquivos em `docs/cartao-visita/`: `cartao-visita-lumar.html` (fonte, com logo, flor e fontes embutidos; os dados ficam no fim do arquivo), `cartao-visita-lumar-impressao.pdf` (frente e verso, 55 × 55mm com 3mm de sangria, página de 61 × 61mm) e `cartao-visita-lumar-previa.png` (os dois lados lado a lado, para aprovar).
+- Margem de segurança de 5mm dentro do corte: nada de texto ou flor nessa faixa.
+- Na frente, use o logo com fundo transparente sobre o creme, para não aparecer emenda de cor. O "•" entre cidade e país vem da Fraunces, porque o da Hanken Grotesk é quadrado.
+- Para gerar de novo (no macOS, a partir de `docs/cartao-visita/`):
+
+      "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --no-pdf-header-footer --virtual-time-budget=3000 --print-to-pdf="$PWD/cartao-visita-lumar-impressao.pdf" "file://$PWD/cartao-visita-lumar.html"
 
 ### Fatura, recibo e orçamento
 
