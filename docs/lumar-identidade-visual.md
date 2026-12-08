@@ -159,6 +159,8 @@ Todos os arquivos têm o fundo da própria versão (creme `#FAF7F2` ou verde `#2
 | `emblema-verde` / `emblema-creme` | Flor, coroa de erva-mate e anel de renda, sem o nome | Quando o nome já aparece ao lado |
 | `flor-verde` / `flor-creme` | Só o mburucuyá | Ícone pequeno, favicon, selo |
 | `avatar-verde` / `avatar-creme` | Emblema em recorte quadrado | Foto de perfil (com máscara circular) |
+| `docs/logo/lumar-logo-horizontal-*` | `avatar-verde` em círculo à esquerda e o wordmark LUMAR à direita, separados por cerca de 60% da altura do L. Arte do logo original, sem redigitar o nome. `transparente.png`, `branco.png` e `branco.jpg` | Faturas eletrônicas (e-Kuatia'i), cabeçalhos de documento e assinaturas de e-mail, onde o espaço é baixo e largo. Só sobre fundo claro |
+| `docs/logo/lumar-logo-*` | Emblema + LUMAR já com o espaço livre aplicado: `creme.png`, `verde.png`, `branco.jpg` e `transparente.png` | Faturas, recibos, documentos e e-mail. `branco` e `transparente` são a exceção à regra do fundo: servem só para fundo claro (branco, creme, blush), nunca sobre verde ou foto |
 
 ### Tamanhos mínimos
 
@@ -213,6 +215,31 @@ Quadrado, cantos retos (`radius-none`).
 - Acabamento sugerido: papel texturizado e hot stamping dourado no logo e no nome.
 - No máximo cinco linhas no verso.
 - Exemplo: Marcela Labrea · Fundadora · +595 982 192 737 · @lumar.py · Asunción • Paraguay. O cargo e o perfil de Instagram são provisórios: confirme antes de imprimir.
+
+### Fatura, recibo e orçamento
+
+Modelo em `docs/fatura/modelo-fatura-lumar.html` (arquivo único, com emblema e fontes embutidos). Abra no navegador, edite clicando no texto e salve em PDF (A4, margens "Nenhuma").
+
+- Folha branca A4. No topo, `avatar-verde` em círculo de 32mm à esquerda e o título em Fraunces 300 verde-floresta à direita, com número, data e, na factura, timbrado e condição de venda.
+- Rótulos em `label` ouro-texto, valores em Hanken Grotesk com números tabulares e filetes `fio-creme` entre as linhas. Total em Fraunces.
+- Tipos: Factura, Recibo e Presupuesto (ES) ou Fatura, Recibo e Orçamento (PT). A liquidação do IVA (10%, já incluído no preço) só aparece na factura.
+- Para valer como factura fiscal no Paraguay, ela precisa do timbrado da SET ou ser emitida pelo sistema de factura electrónica. Sem isso, use como recibo ou orçamento.
+
+### Tabela de preços
+
+Modelo em `docs/tabela-precos/tabela-precos-lumar.html` (arquivo único, com logo, fotos e fontes embutidos) e as imagens prontas para enviar no WhatsApp: `tabela-precos-lumar-es.png` e `tabela-precos-lumar-pt.png` (1080 × 1920, gerados em 2x).
+
+- Folha creme em 9:16, que serve para conversa e story. Leve: nada de fundo verde, que pesava e brigava com as fotos.
+- No topo, `logo-sem-descritor` (emblema + LUMAR, sem "Spa • Centro de Formação") e o rótulo "Lista de precios" ou "Tabela de preços" em `label` ouro-texto, entre dois filetes curtos.
+- Três fotos reais da landing em arco (`f1`, `gel`, `sobrancelhas`), com `shadow-warm`. Nada de banco de imagem.
+- Grupos com título em Fraunces 300 verde-floresta e filete dourado de 40px. Itens em Hanken Grotesk, pontilhado `fio-creme` até o preço, "Gs." menor em `ink-muted` e valor com números tabulares.
+- Nome do serviço primeiro, igual ao da landing ("Alargamiento en gel"), e a técnica pequena ao lado ("molde F1"), para quem conhece o termo.
+- Rodapé: ponto violeta (o único da peça), a frase "Más que estética, es *bienestar*." em Fraunces com a última palavra em itálico, e WhatsApp, Instagram e cidade.
+- Para mudar preço ou serviço, edite o objeto `PRECIOS` no fim do HTML e gere as imagens de novo (no macOS, a partir de `docs/tabela-precos/`):
+
+      for l in es pt; do "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --force-device-scale-factor=2 --window-size=1080,1920 --virtual-time-budget=3000 --screenshot="$PWD/tabela-precos-lumar-$l.png" "file://$PWD/tabela-precos-lumar.html#$l-render"; done
+
+  Sem o `-render`, o arquivo abre no navegador como prévia (`#pt` para português).
 
 ### Posts de Instagram
 
